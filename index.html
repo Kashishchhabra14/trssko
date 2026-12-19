@@ -63,12 +63,17 @@ footer{text-align:center;padding:28px 20px;border-top:1px solid var(--line);colo
 .st h3{font-size:1.05rem;margin-bottom:6px}.st p{margin:0;font-size:.88rem;color:var(--mut)}
 .faq{max-width:760px;margin:30px auto 0}.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:600}.faq details p{margin:10px 0 0;color:var(--mut);font-size:.92rem}
+.cr2{display:grid;grid-template-columns:1fr auto 84px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.cr2 .am{text-align:right;font-weight:700}.tot{border:0;font-size:1.1rem;margin-bottom:14px}
+.qty{display:inline-flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem;cursor:pointer}
+#cb{display:none;position:fixed;left:12px;right:88px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-weight:600}#cb .btn{padding:8px 14px}
+#om{color:var(--red);font-size:.85rem;margin-top:8px}
 #cc{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40;max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:.84rem;display:none}
 #cc p{margin:0 0 10px}#cc .btn{padding:8px 14px;font-size:.82rem}#cc div{display:flex;gap:8px}
 </style></head><body>
+<div id="cb"><span id="cbt"></span><a class="btn dk" href="#order">Checkout</a></div>
 <a class="fab" href="https://wa.me/917417685168?text=Hello%20TRSSKO%2C%20I%20need%20help." target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <nav><div class="w"><a class="logo" href="#top">TRSS<b>KO</b></a>
-<div class="links"><a href="#group">Group</a><a href="#india">Buy in India</a><a href="#export">Export</a><a href="#about">About &amp; Credentials</a><a href="#quote">Quote</a></div>
+<div class="links"><a href="#group">Group</a><a href="#india">Buy in India</a><a href="#order">Cart</a><a href="#export">Export</a><a href="#about">About &amp; Credentials</a><a href="#quote">Quote</a></div>
 <a class="btn wa" style="padding:8px 14px" href="https://wa.me/917417685168" target="_blank" rel="noopener">WhatsApp</a></div></nav>
 
 <header class="hero" id="top"><div class="w">
@@ -88,6 +93,16 @@ footer{text-align:center;padding:28px 20px;border-top:1px solid var(--line);colo
 <!-- PRODUCTS: upload photos to /images/ with these names. Edit text/prices freely. -->
 <section id="india" style="background:var(--card)"><div class="w"><div class="eb" style="text-align:center">Retail · India</div><h2 class="t">Buy in India</h2><p class="sub">Order directly on WhatsApp – we confirm availability, price and delivery for your pincode.</p>
 <div class="pg" id="products"></div></div></section>
+
+<section id="order"><div class="w"><h2 class="t">Your Cart &amp; Order</h2><p class="sub">Add products above, then send your order on WhatsApp. We confirm delivery charges and payment details for your pincode.</p>
+<div class="fm"><div id="cl"></div><div class="cr2 tot"><b>Total</b><span></span><b id="ct">₹0</b></div>
+<form id="order_form"><div class="fg">
+<div><label for="on">Name</label><input id="on" name="name" required autocomplete="name"></div>
+<div><label for="op">Mobile number</label><input id="op" name="phone" type="tel" required autocomplete="tel"></div>
+<div class="f"><label for="oa">Full delivery address</label><textarea id="oa" name="address" required></textarea></div>
+<div><label for="oz">Pincode</label><input id="oz" name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></div>
+<div><label for="oy">Payment</label><select id="oy" name="pay"><option>UPI – send me payment details</option><option>Cash on delivery (if available)</option></select></div>
+<div class="f"><button class="btn wa" type="submit" style="width:100%">Place order on WhatsApp</button><div id="om"></div></div></div></form></div></div></section>
 
 <section id="export"><div class="w"><div class="eb" style="text-align:center">Export · B2B</div><h2 class="t">Export from India</h2>
 <p class="sub">Indian spices, tea, jaggery cubes and wellness powders, quoted FOB or CIF for your destination. IEC holder, GST registered, FSSAI licensed, with contracts reviewed in-house by an enrolled advocate.</p>
@@ -128,49 +143,5 @@ footer{text-align:center;padding:28px 20px;border-top:1px solid var(--line);colo
 <div id="cc" role="dialog" aria-label="Cookie consent"><p>We use analytics cookies to understand which products interest visitors. No ads, no selling of data.</p><div><button class="btn dk" id="cc-y">Accept</button><button class="btn ln" id="cc-n">Decline</button></div></div>
 
 <script>
-/* EDIT PRODUCTS HERE: [name, category, short text, image file] */
-var P=[
-/* [name, category, text, image, price in rupees (leave "" to show "Price on WhatsApp")] */
-["Red Chilli Powder","Spices","Premium quality, 200g pack. No added flavours.","images/red-chilli.jpg",""],
-["Turmeric Powder","Spices","Premium quality, 200g pack. No added flavours.","images/turmeric.jpg",""],
-["Coriander Powder","Spices","Premium quality, 200g pack. No added flavours.","images/coriander.jpg",""],
-["Tea","Tea","Premium quality tea, 200g pack. No added flavours.","images/tea.jpg",""],
-["Jaggery Cubes","Jaggery","Premium quality jaggery cubes in a ready-to-use tub.","images/jaggery.jpg",""]];
-var WA="https://wa.me/917417685168?text=";
-var g=document.getElementById("products"),sel=document.getElementById("qp");
-P.forEach(function(p){
- var d=document.createElement("div");d.className="pc";
- d.innerHTML='<img loading="lazy" width="400" height="400" alt="'+p[0]+' by TRSSKO"><div class="pb"><div class="ct"></div><h3></h3><p></p><div class="pr"></div><a class="btn wa" target="_blank" rel="noopener">Order on WhatsApp</a></div>';
- d.querySelector("img").src=p[3];d.querySelector(".ct").textContent=p[1];d.querySelector("h3").textContent=p[0];d.querySelector(".pr").textContent=p[4]?"₹"+p[4]+" (MRP, 200g)":"Price on WhatsApp";d.querySelector("p").textContent=p[2];
- d.querySelector("a").href=WA+encodeURIComponent("Hello TRSSKO, I want to order "+p[0]+". Quantity: ");
- g.appendChild(d);
- var o=document.createElement("option");o.textContent=p[0];sel.appendChild(o);
-});
-
-/* Analytics events */
-(function(){
- function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}
- function tx(el){return el?(el.textContent||'').replace(/\s+/g,' ').trim():undefined;}
- var cc=document.getElementById('cc');
- try{if(!localStorage.getItem('trssko_consent'))cc.style.display='block';}catch(e){}
- function choose(v){try{localStorage.setItem('trssko_consent',v);}catch(e){}gtag('consent','update',{analytics_storage:v});cc.style.display='none';}
- document.getElementById('cc-y').onclick=function(){choose('granted');};
- document.getElementById('cc-n').onclick=function(){choose('denied');};
- document.addEventListener('click',function(e){
-  var a=e.target.closest('a,button');if(!a)return;
-  var h=a.getAttribute('href')||'',card=a.closest('.pc'),sec=a.closest('section');
-  var where=a.closest('nav')?'nav':a.classList.contains('fab')?'floating_button':card?'product_card':a.closest('.hero')?'hero':a.closest('footer')?'footer':sec?(sec.id||'section'):'other';
-  var it=card?{item_name:tx(card.querySelector('h3')),item_category:tx(card.querySelector('.ct'))}:{};
-  if(card)ev('select_item',{items:[{item_name:it.item_name,item_category:it.item_category}]});
-  if(h.indexOf('wa.me')>-1)ev('whatsapp_click',{link_location:where,item_name:it.item_name,item_category:it.item_category});
-  else if(h.indexOf('mailto:')===0)ev('email_click',{link_location:where});
-  else if(h.indexOf('tel:')===0)ev('phone_click',{link_location:where});
-  else if(h.indexOf('instagram.com')>-1)ev('instagram_click',{link_location:where});
-  else if(h.charAt(0)==='#'&&h.length>1)ev('cta_click',{cta:h.slice(1),link_location:where});
- },true);
- document.addEventListener('submit',function(e){
-  var f=e.target,c=f.querySelector('[name=country]'),p=f.querySelector('[name=product]');
-  ev('generate_lead',{form_id:f.id||'form',lead_country:c?c.value:undefined,lead_product:p?p.value:undefined});
- },true);
- if('IntersectionObserver' in window){var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!seen[x.target.id]){seen[x.target.id]=1;ev('section_view',{section_id:x.target.id});}});},{threshold:.4});
-  ['india','export','about','quote'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)
+/* Product photos are embedded below so the page works without an images folder */
+var DATA={"images/red-chilli.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAHgAeADASIAAhEBAxEB/8QAHAABAAEFAQEAAAAAAAAAAAAAAAECAwUGBwQI/8QAVRAAAQMDAgQDBAUIBQkGAgsAAQACAwQFEQYhEjFBUQcTYRQicYEyQlKRoRUWIzNyscHRJDRigqIXU2Nkg5KTsuEIJUNFc/AnhCY1REZUZXSjs8Lx/8QAGwEBAAMBAQEBAAAAAAAAAAAAAAECAwQFBgf/xAAuEQACAgEEAQQCAgIABwAAAAAAAQIDEQQSITFBBRMiURQyI2EVcQYkM0JSgcH/2gAMAwEAAhEDEQA/APpFERAEREAREQBERAEREAXkf+sd8V6ysNJdafzpg33/AC3lji0g4I6HspRKWT2ovD+U4c/Qep/KcOccD8fBTkttZ7E5leT8pQ/Zf9yn8oQ5+uPkmSNrPUnwXl9vg7u+5SK+D7TvuTI2s9KLz+3wd3fcnt1P9o/cmRtZ6OqKx7dB9o/coFdT/bP3JkYZ6Oqc1Y9sgJ+n+CCrgzgOJ+SZGGX8DshGVY9tgHNx+5R7dT5+n+CZIwy/hRlWvbaf7f4KPbafH0/wUk4LyY25q0KuD7X4J7ZT/b/BRkYLvoitGrg+3+Cj22n+3+CnIL3RArJrKfnx/gntlPj6f4JkjBeRWvbKf/Ofgo9sp/8AOD7lAwXkVn22mH/ij7lBraU/+M1Bhl9Qease2UwH69qn22l/z7UyThl1FZ9tpf8APtT22lP/AIzFORhl4c1UrHttNn9ez709tpv8+1RlDay+owsPNfZ46/yo7aZaYbGfzACfg3sr7L0wvAfTvYCfpA5UbidjRkcFQQVabWUrvozs+9XQQ8Za4O+ByrZRGGVR/rG/Fe9eGP8AWN+K9yqyoREUAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAg81wittGqNMeJlbeaIflO1XGsd7RTxPw6Nvfh7juF3hcedUVM/inLazWPfBPNIZIwcENG+xVJm1P7cnom1zb4pjGIp3kEjYYz96ux66tbm+82dp6jgzhZCfw801US+ZJQO4hyLZSFQPDTTGSfY5hxc8TuWWyzweirtPjlFsawtRGfNl/4RUjVlrccCodv3jcqx4Z6aDcCGqHwqHKD4ZacJzwVg/wDmHKdthHu6b+yG6otbuVa3PYtOVbOpbc5uRXNAzzIP8lW7wx09vgVoz/rBVk+GFga7iBrhjtOU22EqzTF0aioXbitjx8DupN/o2nJrWcJ64KsDwysgJcJq8E/6dQ/wusjmgefX4H+mKYsJ9zTHobqSgO3tsffbKrGoLcW5NbHv8V5W+F1oBz7ZcAf/AFVUfC6zkk+23AE/6VRiwb9MX/zht3SuZ+KuDUVEzB
